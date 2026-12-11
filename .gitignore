@@ -2,7 +2,9 @@
 
 lazy-lock.json
 
-lazygit/state.yml
+# lazygit
+lazygit/*
+!lazygit/config.yml
 
 # fish state
 fish/completions
@@ -12,3 +14,14 @@ fish/fish_variables
 
 # ghostty
 ghostty/config.local
+
+# rex
+rex/ssh_config
+
+# pi
+pi/*
+!pi/settings.json
+!pi/mcp.json
+!pi/caveman.json
+!pi/pi-plan-mode.json
+!pi/extensions/

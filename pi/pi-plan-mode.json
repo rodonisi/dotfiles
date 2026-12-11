@@ -1,0 +1,23 @@
+{
+  "planPane": "right",
+  "defaultPlanTools": [
+    "bash",
+    "find",
+    "grep",
+    "ls",
+    "powershell",
+    "read",
+    "codemode",
+    "fetch_content",
+    "effective_config",
+    "lens_diagnostics",
+    "module_report",
+    "pi_lens_activate_tools",
+    "project_report",
+    "read_enclosing",
+    "read_symbol",
+    "source_check",
+    "symbol_search",
+    "web_search"
+  ]
+}

@@ -14,8 +14,11 @@ STARSHIP_CONFIG="starship"
 FISH_DIR=$HOME/.config/fish
 FISH_CONFIG="fish"
 
-# AEROSPACE_DIR=$HOME/.config/aerospace
-# AEROSPACE_CONFIG="aerospace"
+ZSHRC_DIR=$HOME/.zshrc
+ZSHRC_CONFIG="zsh/.zshrc"
+
+AEROSPACE_DIR=$HOME/.config/aerospace
+AEROSPACE_CONFIG="aerospace"
 
 SKETCHYBAR_DIR=$HOME/.config/sketchybar
 SKETCHYBAR_CONFIG="sketchybar"
@@ -25,6 +28,13 @@ WORKTRUNK_CONFIG="worktrunk"
 
 RIFT_DIR=$HOME/.config/rift
 RIFT_CONFIG="rift"
+
+XDG_CONFIG_HOME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+REX_DIR="$XDG_CONFIG_HOME_DIR/rex"
+REX_CONFIG="rex"
+
+PI_DIR=$HOME/.pi/agent
+PI_CONFIG="pi"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
   LAZYGIT_DIR="$HOME/Library/Application Support/lazygit"
@@ -43,22 +53,23 @@ DEPS=(
   'clang-format'
   'lazygit'
   'neovim'
+  'pi-coding-agent'
 
   # terminal dependencies
   'starship'
   'carapace'
   'zoxide'
-  'fish'
   'worktrunk'
+  'coreutils'
 
   # macos setup
   'lua'
-  'FelixKratz/formulae/sketchybar'
   'FelixKratz/formulae/borders'
+  'vorssaint'
+  'thaw'
 )
 
 CASKS=(
-  'ghostty'
   'nikitabobko/tap/aerospace'
 )
 
@@ -123,17 +134,8 @@ setup_starship() {
   fi
 
   echo "Creating symbolic links for starship"
-  ln -s "$DIR/$STARSHIP_CONFIG/starship.toml" $"$STARSHIP_DIR/starship.toml"
+  ln -s "$DIR/$STARSHIP_CONFIG/starship.toml" "$STARSHIP_DIR/starship.toml"
 
-}
-
-setup_fish() {
-  setup_dotconfig_tool "$FISH_CONFIG" "$FISH_DIR"
-
-  # add local config file
-  touch "$HOME"/.local.fish
-
-  setup_starship
 }
 
 setup_neovim() {
@@ -154,10 +156,6 @@ setup_lazygit() {
   setup_dotconfig_tool "$LAZYGIT_CONFIG" "$LAZYGIT_DIR"
 }
 
-setup_sketchybar() {
-  setup_dotconfig_tool "$SKETCHYBAR_CONFIG" "$SKETCHYBAR_DIR"
-}
-
 setup_worktrunk() {
   setup_dotconfig_tool "$WORKTRUNK_CONFIG" "$WORKTRUNK_DIR"
 }
@@ -168,11 +166,47 @@ setup_rift() {
   rift service start
 }
 
+setup_rex() {
+  mkdir -p "$XDG_CONFIG_HOME_DIR"
+  setup_dotconfig_tool "$REX_CONFIG" "$REX_DIR"
+}
+
+setup_pi() {
+  setup_dotconfig_tool "$PI_CONFIG" "$PI_DIR"
+
+  if command -v pi >/dev/null 2>&1; then
+    echo "Reconciling pi packages"
+    pi update --extensions || echo "pi update --extensions failed; pi will retry on next start"
+  else
+    echo "pi not found. Install pi-coding-agent, then run: pi update --extensions"
+  fi
+}
+
+setup_zsh() {
+  echo "Setting up zsh configuration"
+
+  if [ -e "$ZSHRC_DIR" ] && [ ! -L "$ZSHRC_DIR" ]; then
+    echo "Backing up existing zsh configuration to $ZSHRC_DIR.bak"
+    mv "$ZSHRC_DIR" "$ZSHRC_DIR.bak"
+  fi
+
+  if [ -e "$ZSHRC_DIR" ] || [ -L "$ZSHRC_DIR" ]; then
+    echo "Cleaning up existing zsh configuration"
+    rm -rf "$ZSHRC_DIR"
+  fi
+
+  echo "Creating symbolic link for zsh configuration"
+  ln -s "$DIR/$ZSHRC_CONFIG" "$ZSHRC_DIR"
+
+  setup_starship
+}
+
 install_dependencies
-setup_fish
+setup_zsh
 setup_neovim
 setup_ghostty
 setup_lazygit
-setup_sketchybar
 setup_worktrunk
 setup_aerospace
+setup_pi
+setup_rex

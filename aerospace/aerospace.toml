@@ -8,7 +8,7 @@ exec-on-workspace-change = [
   '-c',
   'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
-start-at-login = false
+start-at-login = true
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 accordion-padding = 30
@@ -17,6 +17,7 @@ default-root-container-orientation = "auto"
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 automatically-unhide-macos-hidden-apps = false
 focus-follows-mouse.enabled = false
+experimental-native-tabs = true
 
 [[on-window-detected]]
 if = "test %{app-name} ~= zen"
@@ -42,11 +43,11 @@ run = ["move-node-to-workspace S"]
 preset = "qwerty"
 
 [gaps]
+outer.top = 2
 inner.horizontal = 8
 inner.vertical = 8
 outer.left = 8
 outer.bottom = 8
-outer.top = [{ monitor.'built-in' = 16 }, 14]
 outer.right = 8
 
 [mode.main.binding]
