@@ -10,6 +10,9 @@
         "--enable",
         "flutter_app_lifecycle"
       ]
+    },
+    "sentry": {
+      "url": "https://mcp.sentry.dev/mcp"
     }
   }
 }

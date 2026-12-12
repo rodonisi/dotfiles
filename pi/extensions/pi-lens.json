@@ -1,0 +1,9 @@
+{
+  "lsp": {
+    "serverOverrides": {
+      "dart": {
+        "command": ["/opt/homebrew/bin/fvm", "dart", "language-server", "--protocol=lsp"]
+      }
+    }
+  }
+}
