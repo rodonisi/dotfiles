@@ -36,6 +36,9 @@ REX_CONFIG="rex"
 PI_DIR=$HOME/.pi/agent
 PI_CONFIG="pi"
 
+VORSSAINT_DIR=$HOME/.config/vorssaint
+VORSSAINT_CONFIG="vorssaint"
+
 if [[ "$OSTYPE" == "darwin"* ]]; then
   LAZYGIT_DIR="$HOME/Library/Application Support/lazygit"
 else
@@ -171,6 +174,10 @@ setup_rex() {
   setup_dotconfig_tool "$REX_CONFIG" "$REX_DIR"
 }
 
+setup_vorssaint() {
+  setup_dotconfig_tool "$VORSSAINT_CONFIG" "$VORSSAINT_DIR"
+}
+
 setup_pi() {
   setup_dotconfig_tool "$PI_CONFIG" "$PI_DIR"
 
@@ -210,3 +217,4 @@ setup_worktrunk
 setup_aerospace
 setup_pi
 setup_rex
+setup_vorssaint
