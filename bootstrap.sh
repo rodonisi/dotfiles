@@ -69,7 +69,6 @@ DEPS=(
   'lua'
   'FelixKratz/formulae/borders'
   'vorssaint'
-  'thaw'
 )
 
 CASKS=(
