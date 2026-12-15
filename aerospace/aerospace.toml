@@ -32,6 +32,10 @@ if = "test %{app-name} ~= outlook"
 run = ["move-node-to-workspace M"]
 
 [[on-window-detected]]
+if = "test %{app-name} ~= canary"
+run = ["move-node-to-workspace M", "layout tiling"]
+
+[[on-window-detected]]
 if = "test %{app-name} ~= obsidian"
 run = ["move-node-to-workspace N"]
 
