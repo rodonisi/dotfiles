@@ -11,17 +11,11 @@ GHOSTTY_CONFIG="ghostty"
 STARSHIP_DIR=$HOME/.config
 STARSHIP_CONFIG="starship"
 
-FISH_DIR=$HOME/.config/fish
-FISH_CONFIG="fish"
-
 ZSHRC_DIR=$HOME/.zshrc
 ZSHRC_CONFIG="zsh/.zshrc"
 
-AEROSPACE_DIR=$HOME/.config/aerospace
-AEROSPACE_CONFIG="aerospace"
-
-SKETCHYBAR_DIR=$HOME/.config/sketchybar
-SKETCHYBAR_CONFIG="sketchybar"
+SPACEMAN_DIR="$HOME/Library/Application Support/Spaceman"
+SPACEMAN_CONFIG="spaceman"
 
 WORKTRUNK_DIR=$HOME/.config/worktrunk
 WORKTRUNK_CONFIG="worktrunk"
@@ -72,7 +66,7 @@ DEPS=(
 )
 
 CASKS=(
-  'nikitabobko/tap/aerospace'
+  'anomalyco/tap/spaceman'
 )
 
 install_homebrew() {
@@ -148,10 +142,23 @@ setup_ghostty() {
   setup_dotconfig_tool "$GHOSTTY_CONFIG" "$GHOSTTY_DIR"
 }
 
-setup_aerospace() {
-  if [[ "$OSTYPE" == "darwin"* ]]; then
-    setup_dotconfig_tool "$AEROSPACE_CONFIG" "$AEROSPACE_DIR"
+setup_spaceman() {
+  [[ "$OSTYPE" == "darwin"* ]] || return 0
+
+  mkdir -p "$SPACEMAN_DIR"
+
+  if [ -e "$SPACEMAN_DIR/config.toml" ] && [ ! -L "$SPACEMAN_DIR/config.toml" ]; then
+    echo "Moving existing Spaceman configuration to $SPACEMAN_DIR/config.toml.bak"
+    mv "$SPACEMAN_DIR/config.toml" "$SPACEMAN_DIR/config.toml.bak"
   fi
+
+  if [ -e "$SPACEMAN_DIR/config.toml" ] || [ -L "$SPACEMAN_DIR/config.toml" ]; then
+    echo "Cleaning up existing Spaceman symlink"
+    rm -rf "$SPACEMAN_DIR/config.toml"
+  fi
+
+  echo "Creating symbolic link for Spaceman configuration"
+  ln -s "$DIR/$SPACEMAN_CONFIG/config.toml" "$SPACEMAN_DIR/config.toml"
 }
 
 setup_lazygit() {
@@ -213,7 +220,7 @@ setup_neovim
 setup_ghostty
 setup_lazygit
 setup_worktrunk
-setup_aerospace
+setup_spaceman
 setup_pi
 setup_rex
 setup_vorssaint
