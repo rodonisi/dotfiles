@@ -27,6 +27,7 @@ pi/*
 !pi/extensions/
 pi/extensions/*
 !pi/extensions/remember-model/
+!pi/extensions/fusion/
 !pi/extensions/pi-lens.json
 !pi/extensions/pi-permission-system/
 pi/extensions/pi-permission-system/*

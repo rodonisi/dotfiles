@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "provider": "github-copilot",
+  "decisionModels": ["gpt-6-luna-decisions", "microsoft-decision-1-1"],
+  "categories": {
+    "low": ["gpt-6-luna", "claude-haiku-5.5", "mai-code-2-flash"],
+    "medium": ["claude-sonnet-5.5", "gemini-4-hydrogen", "gpt-6.1-terra"],
+    "high": ["claude-opus-5.5", "gpt-6.2-sol", "gemini-4-neon"]
+  }
+}
