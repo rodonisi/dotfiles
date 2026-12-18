@@ -22,7 +22,7 @@ const THINKING_LEVELS: readonly ThinkingLevel[] = [
 	"max",
 ];
 
-const agentDir = dirname(dirname(fileURLToPath(import.meta.url)));
+const agentDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const statePath = join(agentDir, "last-model.json");
 // Subagent children load ambient extensions too. They must neither inherit the
 // interactive model memory nor overwrite it with their own configured model.

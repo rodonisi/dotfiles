@@ -22,7 +22,13 @@ rex/ssh_config
 pi/*
 !pi/SYSTEM_APPEND.md
 !pi/settings.json
-!pi/mcp.json
 !pi/caveman.json
 !pi/pi-plan-mode.json
 !pi/extensions/
+pi/extensions/*
+!pi/extensions/remember-model/
+!pi/extensions/pi-lens.json
+!pi/extensions/pi-permission-system/
+pi/extensions/pi-permission-system/*
+!pi/extensions/pi-permission-system/config.json
+
