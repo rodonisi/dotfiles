@@ -1,0 +1,102 @@
+# Spaceman configuration.
+version = 1
+
+[settings]
+mouse_follows_focus = "display"
+workspace_order = [1, 2, 3, 4, "B", "C", "M", "N", "T", "S"]
+
+[settings.gaps]
+inner = 4
+bottom = 4
+left = 4
+right = 4
+
+[labs]
+focus_border = true
+focus_follows_mouse = true
+
+# Named workspaces (mirrors aerospace). Enabled letters get Option+<letter>
+# (switch) and Option+Shift+<letter> (move focused window) automatically.
+
+[[workspaces]]
+workspace = "B"
+monitor = "main"
+
+[[workspaces]]
+workspace = "C"
+monitor = "main"
+
+[[workspaces]]
+workspace = "M"
+monitor = "main"
+
+[[workspaces]]
+workspace = "N"
+monitor = "main"
+
+[[workspaces]]
+workspace = "T"
+monitor = "main"
+
+[[workspaces]]
+workspace = "S"
+monitor = "main"
+
+# App routing (mirrors aerospace on-window-detected rules).
+
+[[rules]]
+bundle_id = "app.zen-browser.zen"
+action = "route"
+workspace = "B"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = "T"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.microsoft.Outlook"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "io.canarymail.mac"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "md.obsidian"
+action = "route"
+workspace = "N"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = "S"
+windows = "all"
+
+[shortcuts]
+defaults = true
+
+[shortcuts.bindings]
+"alt+shift+1" = "move 1 --follow"
+"alt+shift+2" = "move 2 --follow"
+"alt+shift+3" = "move 3 --follow"
+"alt+shift+4" = "move 4 --follow"
+"alt+shift+5" = "move 5 --follow"
+"alt+shift+6" = "move 6 --follow"
+"alt+shift+7" = "move 7 --follow"
+"alt+shift+8" = "move 8 --follow"
+"alt+shift+9" = "move 9 --follow"
+"alt+shift+0" = "move 0 --follow"
+"alt+shift+b" = "move B --follow"
+"alt+shift+c" = "move C --follow"
+"alt+shift+m" = "move M --follow"
+"alt+shift+n" = "move N --follow"
+"alt+shift+s" = "move S --follow"
+"alt+shift+t" = "move T --follow"

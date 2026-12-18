@@ -20,6 +20,9 @@ ZSHRC_CONFIG="zsh/.zshrc"
 AEROSPACE_DIR=$HOME/.config/aerospace
 AEROSPACE_CONFIG="aerospace"
 
+SPACEMAN_DIR="$HOME/Library/Application Support/Spaceman"
+SPACEMAN_CONFIG="spaceman"
+
 SKETCHYBAR_DIR=$HOME/.config/sketchybar
 SKETCHYBAR_CONFIG="sketchybar"
 
@@ -73,6 +76,7 @@ DEPS=(
 
 CASKS=(
   'nikitabobko/tap/aerospace'
+  'anomalyco/tap/spaceman'
 )
 
 install_homebrew() {
@@ -154,6 +158,25 @@ setup_aerospace() {
   fi
 }
 
+setup_spaceman() {
+  [[ "$OSTYPE" == "darwin"* ]] || return 0
+
+  mkdir -p "$SPACEMAN_DIR"
+
+  if [ -e "$SPACEMAN_DIR/config.toml" ] && [ ! -L "$SPACEMAN_DIR/config.toml" ]; then
+    echo "Moving existing Spaceman configuration to $SPACEMAN_DIR/config.toml.bak"
+    mv "$SPACEMAN_DIR/config.toml" "$SPACEMAN_DIR/config.toml.bak"
+  fi
+
+  if [ -e "$SPACEMAN_DIR/config.toml" ] || [ -L "$SPACEMAN_DIR/config.toml" ]; then
+    echo "Cleaning up existing Spaceman symlink"
+    rm -rf "$SPACEMAN_DIR/config.toml"
+  fi
+
+  echo "Creating symbolic link for Spaceman configuration"
+  ln -s "$DIR/$SPACEMAN_CONFIG/config.toml" "$SPACEMAN_DIR/config.toml"
+}
+
 setup_lazygit() {
   setup_dotconfig_tool "$LAZYGIT_CONFIG" "$LAZYGIT_DIR"
 }
@@ -214,6 +237,7 @@ setup_ghostty
 setup_lazygit
 setup_worktrunk
 setup_aerospace
+setup_spaceman
 setup_pi
 setup_rex
 setup_vorssaint
