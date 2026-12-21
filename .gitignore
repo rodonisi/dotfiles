@@ -20,7 +20,7 @@ rex/ssh_config
 
 # pi
 pi/*
-!pi/SYSTEM_APPEND.md
+!pi/APPEND_SYSTEM.md
 !pi/settings.json
 !pi/caveman.json
 !pi/pi-plan-mode.json
