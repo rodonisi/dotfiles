@@ -33,3 +33,8 @@ pi/extensions/*
 pi/extensions/pi-permission-system/*
 !pi/extensions/pi-permission-system/config.json
 
+# opencode
+opencode/*
+!opencode/opencode.json
+!opencode/AGENTS.md
+

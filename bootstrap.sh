@@ -30,6 +30,9 @@ REX_CONFIG="rex"
 PI_DIR=$HOME/.pi/agent
 PI_CONFIG="pi"
 
+OPENCODE_DIR="$XDG_CONFIG_HOME_DIR/opencode"
+OPENCODE_CONFIG="opencode"
+
 VORSSAINT_DIR=$HOME/.config/vorssaint
 VORSSAINT_CONFIG="vorssaint"
 
@@ -51,6 +54,7 @@ DEPS=(
   'lazygit'
   'neovim'
   'pi-coding-agent'
+  'opencode'
 
   # terminal dependencies
   'starship'
@@ -195,6 +199,16 @@ setup_pi() {
   fi
 }
 
+setup_opencode() {
+  if [ -f "$OPENCODE_DIR/service.json" ] && [ ! -L "$OPENCODE_DIR/service.json" ]; then
+    echo "Preserving existing OpenCode service.json"
+    mv "$OPENCODE_DIR/service.json" "$DIR/$OPENCODE_CONFIG/service.json"
+    chmod 600 "$DIR/$OPENCODE_CONFIG/service.json"
+  fi
+
+  setup_dotconfig_tool "$OPENCODE_CONFIG" "$OPENCODE_DIR"
+}
+
 setup_zsh() {
   echo "Setting up zsh configuration"
 
@@ -224,3 +238,4 @@ setup_spaceman
 setup_pi
 setup_rex
 setup_vorssaint
+setup_opencode
